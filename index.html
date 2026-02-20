@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="La Garza Fresh — Tu verdulería de confianza. Frutas, verduras frescas, orgánicos y packs de temporada."
+    />
+    <title>La Garza Fresh — Verdulería Premium</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- ==================== SIDEBAR ==================== -->
+      <aside
+        class="sidebar"
+        id="sidebar"
+        role="navigation"
+        aria-label="Navegación Principal"
+      >
+        <div class="sidebar__brand">
+          <div class="sidebar__logo" aria-hidden="true">🦢</div>
+          <div class="sidebar__brand-text">
+            <h1>La Garza Fresh</h1>
+            <span>Verdulería Premium</span>
+          </div>
+        </div>
+
+        <nav class="sidebar__nav">
+          <p class="sidebar__section-label">Tienda</p>
+
+          <button
+            class="sidebar__link active"
+            data-category="all"
+            aria-current="page"
+          >
+            <span class="sidebar__link-icon">🏪</span>
+            Todos los Productos
+          </button>
+          <button class="sidebar__link" data-category="fruits">
+            <span class="sidebar__link-icon">🍎</span>
+            Frutas
+            <span class="sidebar__link-badge" id="badge-fruits"></span>
+          </button>
+          <button class="sidebar__link" data-category="vegetables">
+            <span class="sidebar__link-icon">🥦</span>
+            Verduras
+            <span class="sidebar__link-badge" id="badge-vegetables"></span>
+          </button>
+          <button class="sidebar__link" data-category="organic">
+            <span class="sidebar__link-icon">🌿</span>
+            Orgánicos
+            <span class="sidebar__link-badge" id="badge-organic"></span>
+          </button>
+          <button class="sidebar__link" data-category="seasonal">
+            <span class="sidebar__link-icon">🎁</span>
+            Packs de Temporada
+            <span class="sidebar__link-badge" id="badge-seasonal"></span>
+          </button>
+
+          <p class="sidebar__section-label" style="margin-top: var(--space-6)">
+            Administración
+          </p>
+          <button class="sidebar__link" id="nav-dashboard">
+            <span class="sidebar__link-icon">📊</span>
+            Panel de Control
+          </button>
+          <button class="sidebar__link" id="nav-inventory">
+            <span class="sidebar__link-icon">📦</span>
+            Inventario
+            <span
+              class="sidebar__link-badge"
+              style="background: var(--accent-orange)"
+              >3</span
+            >
+          </button>
+        </nav>
+
+        <div class="sidebar__view-switcher">
+          <button
+            class="view-switch-btn"
+            id="viewSwitchBtn"
+            aria-label="Cambiar vista"
+          >
+            <span>📊</span>
+            <span id="viewSwitchLabel">Panel Admin</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Sidebar Overlay -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- ==================== MAIN ==================== -->
+      <main class="main-content" role="main">
+        <!-- Header -->
+        <header class="header">
+          <button
+            class="header__mobile-toggle"
+            id="mobileToggle"
+            aria-label="Abrir menú"
+          >
+            ☰
+          </button>
+
+          <div class="header__search">
+            <span class="header__search-icon">🔍</span>
+            <input
+              type="search"
+              class="header__search-input"
+              id="searchInput"
+              placeholder="Buscar productos frescos..."
+              aria-label="Buscar productos"
+            />
+          </div>
+
+          <div class="header__actions">
+            <span class="header__greeting"
+              >Buenos días, <strong>Admin</strong></span
+            >
+            <button
+              class="header__cart-btn"
+              id="cartBtn"
+              aria-label="Carrito de compras"
+            >
+              🛒
+              <span class="header__cart-badge" id="cartBadge">0</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ==================== STOREFRONT VIEW ==================== -->
+        <section class="storefront" id="storefrontView" aria-label="Tienda">
+          <!-- Hero Carousel -->
+          <div
+            class="hero-carousel"
+            id="heroCarousel"
+            role="region"
+            aria-label="Productos destacados"
+          >
+            <div class="hero-carousel__track" id="carouselTrack">
+              <div class="hero-carousel__slide">
+                <img
+                  class="hero-carousel__slide-image"
+                  src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80"
+                  alt="Exhibición de verduras frescas"
+                  loading="eager"
+                />
+                <div class="hero-carousel__slide-content">
+                  <span class="hero-carousel__slide-tag"
+                    >🌱 Recién Llegados</span
+                  >
+                  <h2 class="hero-carousel__slide-title">
+                    Del Campo a<br />Tu Mesa
+                  </h2>
+                  <p class="hero-carousel__slide-desc">
+                    Productos seleccionados de campos locales, entregados en tu
+                    mesa dentro de las 24 horas de su cosecha.
+                  </p>
+                  <button class="hero-carousel__slide-cta" data-category="all">
+                    Comprar Ahora →
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-carousel__slide">
+                <img
+                  class="hero-carousel__slide-image"
+                  src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1200&q=80"
+                  alt="Frutas orgánicas variadas"
+                  loading="lazy"
+                />
+                <div class="hero-carousel__slide-content">
+                  <span class="hero-carousel__slide-tag">🍊 De Temporada</span>
+                  <h2 class="hero-carousel__slide-title">
+                    La Temporada de<br />Cítricos Llegó
+                  </h2>
+                  <p class="hero-carousel__slide-desc">
+                    Naranjas jugosas, mandarinas y limones. Repletos de vitamina
+                    C y sabor a campo chileno.
+                  </p>
+                  <button
+                    class="hero-carousel__slide-cta"
+                    data-category="fruits"
+                  >
+                    Explorar Frutas →
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-carousel__slide">
+                <img
+                  class="hero-carousel__slide-image"
+                  src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200&q=80"
+                  alt="Granja de vegetales orgánicos"
+                  loading="lazy"
+                />
+                <div class="hero-carousel__slide-content">
+                  <span class="hero-carousel__slide-tag">🌿 100% Orgánico</span>
+                  <h2 class="hero-carousel__slide-title">
+                    Línea Orgánica<br />Certificada
+                  </h2>
+                  <p class="hero-carousel__slide-desc">
+                    Sin pesticidas, cultivo sustentable. Bueno para ti y bueno
+                    para el planeta.
+                  </p>
+                  <button
+                    class="hero-carousel__slide-cta"
+                    data-category="organic"
+                  >
+                    Ver Orgánicos →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="hero-carousel__arrow hero-carousel__arrow--prev"
+              id="carouselPrev"
+              aria-label="Slide anterior"
+            >
+              ‹
+            </button>
+            <button
+              class="hero-carousel__arrow hero-carousel__arrow--next"
+              id="carouselNext"
+              aria-label="Siguiente slide"
+            >
+              ›
+            </button>
+
+            <div
+              class="hero-carousel__dots"
+              id="carouselDots"
+              role="tablist"
+              aria-label="Navegación del carrusel"
+            ></div>
+          </div>
+
+          <!-- Products Section -->
+          <div class="section-header">
+            <h2 class="section-header__title">Productos Frescos</h2>
+            <span class="section-header__count" id="productCount"
+              >12 productos</span
+            >
+            <div class="section-header__filters" id="filterChips">
+              <button class="filter-chip active" data-filter="all">
+                Todos
+              </button>
+              <button class="filter-chip" data-filter="fruits">
+                🍎 Frutas
+              </button>
+              <button class="filter-chip" data-filter="vegetables">
+                🥦 Verduras
+              </button>
+              <button class="filter-chip" data-filter="organic">
+                🌿 Orgánicos
+              </button>
+              <button class="filter-chip" data-filter="seasonal">
+                🎁 Temporada
+              </button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid" role="list">
+            <!-- Product cards populated by JS -->
+          </div>
+        </section>
+
+        <!-- ==================== DASHBOARD VIEW ==================== -->
+        <section
+          class="dashboard"
+          id="dashboardView"
+          aria-label="Panel de Control"
+        >
+          <h2 class="dashboard__title">Panel de Control</h2>
+          <p class="dashboard__subtitle">
+            Gestión de inventario y análisis de ventas —
+            <span id="dashboardDate"></span>
+          </p>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-card--green">
+              <div class="kpi-card__icon">📦</div>
+              <div class="kpi-card__value" id="kpiTotal">148</div>
+              <div class="kpi-card__label">Stock Total (Kg)</div>
+              <div class="kpi-card__trend kpi-card__trend--up">
+                ↑ 12% vs semana pasada
+              </div>
+            </div>
+            <div class="kpi-card kpi-card--blue">
+              <div class="kpi-card__icon">💰</div>
+              <div class="kpi-card__value" id="kpiRevenue">$4.280.000</div>
+              <div class="kpi-card__label">Ventas del Día</div>
+              <div class="kpi-card__trend kpi-card__trend--up">
+                ↑ 8% vs ayer
+              </div>
+            </div>
+            <div class="kpi-card kpi-card--orange">
+              <div class="kpi-card__icon">⚠️</div>
+              <div class="kpi-card__value" id="kpiLowStock">3</div>
+              <div class="kpi-card__label">Alertas Stock Bajo</div>
+              <div class="kpi-card__trend kpi-card__trend--down">
+                ↓ Requiere reposición
+              </div>
+            </div>
+            <div class="kpi-card kpi-card--red">
+              <div class="kpi-card__icon">⏰</div>
+              <div class="kpi-card__value" id="kpiExpiry">2</div>
+              <div class="kpi-card__label">Por Vencer</div>
+              <div class="kpi-card__trend kpi-card__trend--down">
+                ↓ Acción requerida
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-card__header">
+                <div>
+                  <div class="chart-card__title">
+                    Tendencia de Ventas Semanal
+                  </div>
+                  <div class="chart-card__subtitle">
+                    Ingresos de los últimos 7 días
+                  </div>
+                </div>
+              </div>
+              <canvas id="salesChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card__header">
+                <div>
+                  <div class="chart-card__title">Mix de Categorías</div>
+                  <div class="chart-card__subtitle">Distribución por tipo</div>
+                </div>
+              </div>
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Stock Levels Chart -->
+          <div class="chart-card" style="margin-bottom: var(--space-8)">
+            <div class="chart-card__header">
+              <div>
+                <div class="chart-card__title">
+                  Niveles de Stock por Producto
+                </div>
+                <div class="chart-card__subtitle">
+                  Inventario actual vs. umbral de reposición
+                </div>
+              </div>
+            </div>
+            <canvas id="stockChart"></canvas>
+          </div>
+
+          <!-- Inventory Table -->
+          <div class="inventory-section">
+            <div class="inventory-section__header">
+              <h3 class="inventory-section__title">Detalle de Inventario</h3>
+              <div class="inventory-section__actions">
+                <button
+                  class="export-csv-btn"
+                  id="exportCsvBtn"
+                  aria-label="Exportar CSV"
+                >
+                  📥 Exportar CSV
+                </button>
+              </div>
+              <div class="section-header__filters">
+                <button class="filter-chip active" data-inv-filter="all">
+                  Todos
+                </button>
+                <button class="filter-chip" data-inv-filter="low">
+                  ⚠️ Stock Bajo
+                </button>
+                <button class="filter-chip" data-inv-filter="expiry">
+                  ⏰ Por Vencer
+                </button>
+              </div>
+            </div>
+            <table class="inventory-table" role="table">
+              <thead>
+                <tr>
+                  <th scope="col">Producto</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Stock (Kg)</th>
+                  <th scope="col">Nivel</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Vencimiento</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside
+      class="cart-drawer"
+      id="cartDrawer"
+      role="dialog"
+      aria-label="Carrito de compras"
+    >
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title">Tu Carrito</h2>
+        <button
+          class="cart-drawer__close"
+          id="cartClose"
+          aria-label="Cerrar carrito"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="cart-drawer__items" id="cartItems">
+        <div class="cart-drawer__empty" id="cartEmpty">
+          <div class="cart-drawer__empty-icon">🛒</div>
+          <p>Tu carrito está vacío</p>
+          <p style="font-size: var(--font-xs); margin-top: var(--space-2)">
+            ¡Empieza a agregar productos frescos!
+          </p>
+        </div>
+      </div>
+      <div class="cart-drawer__footer" id="cartFooter" style="display: none">
+        <div class="cart-drawer__summary">
+          <div class="cart-drawer__summary-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0</span>
+          </div>
+          <div class="cart-drawer__summary-row">
+            <span>Envío</span>
+            <span>Gratis</span>
+          </div>
+          <div class="cart-drawer__summary-row total">
+            <span>Total</span>
+            <span id="cartTotal">$0</span>
+          </div>
+        </div>
+        <button class="cart-drawer__checkout" id="checkoutBtn">
+          Finalizar Compra →
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div class="checkout-modal-overlay" id="checkoutOverlay">
+      <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal__header">
+          <h2>✅ ¡Compra Realizada!</h2>
+          <button
+            class="checkout-modal__close"
+            id="checkoutClose"
+            aria-label="Cerrar"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="checkout-modal__body">
+          <div class="checkout-modal__icon">🎉</div>
+          <p class="checkout-modal__message">
+            Tu pedido ha sido procesado exitosamente
+          </p>
+          <div class="checkout-modal__summary" id="checkoutSummary"></div>
+        </div>
+        <button class="checkout-modal__btn" id="checkoutDone">
+          Volver a la Tienda
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
